@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Prevent browser caching during active development -->
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <!-- Prevent accidental zooming on iOS/iPadOS Safari double-taps -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>NEURAL MAZE // Voice-Controlled Cyberpunk Challenge</title>
+    <!-- Google Fonts for futuristic gaming vibe and clean UI elements -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Share+Tech+Mono&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background grid animation container -->
+    <div class="cyber-grid"></div>
+    <div class="cyber-glow"></div>
+
+    <div class="app-container">
+        <!-- HEADER -->
+        <header class="app-header">
+            <h1 class="glitch-title" data-text="BUNNY_RUN" style="text-shadow: 0 0 10px rgba(255, 152, 0, 0.4);">BUNNY_RUN</h1>
+            <div class="system-status">
+                <span class="status-dot green" id="header-status-dot"></span>
+                <span class="status-text" id="header-status-text">SYS_READY // V1.1.8</span>
+            </div>
+        </header>
+
+
+
+
+
+
+        <!-- WELCOME / NEURAL LINK INITIATION SCREEN -->
+        <div id="welcome-screen" class="glass-panel active">
+            <div class="welcome-content">
+                <div class="neuro-avatar">
+                    <svg viewBox="0 0 100 100" class="neuro-icon">
+                        <!-- Cartoon themed welcome bunny icon -->
+                        <circle cx="50" cy="50" r="45" stroke="#4caf50" stroke-width="1.5" fill="none" stroke-dasharray="10 5" class="spin-slow" />
+                        <ellipse cx="40" cy="30" rx="6" ry="18" fill="#ffffff" stroke="#5d4037" stroke-width="1.5" transform="rotate(-10 40 30)" />
+                        <ellipse cx="60" cy="30" rx="6" ry="18" fill="#ffffff" stroke="#5d4037" stroke-width="1.5" transform="rotate(10 60 30)" />
+                        <ellipse cx="40" cy="30" rx="3" ry="12" fill="#ff80ab" transform="rotate(-10 40 30)" />
+                        <ellipse cx="60" cy="30" rx="3" ry="12" fill="#ff80ab" transform="rotate(10 60 30)" />
+                        <circle cx="50" cy="55" r="18" fill="#ffffff" stroke="#5d4037" stroke-width="1.5" />
+                        <circle cx="45" cy="52" r="2" fill="#212121" />
+                        <circle cx="55" cy="52" r="2" fill="#212121" />
+                        <polygon points="50,58 47,55 53,55" fill="#ff4081" />
+                    </svg>
+                </div>
+                <h2>BUNNY'S CARROT HUNT</h2>
+                <p class="subtitle">Guide the hungry bunny through the garden maze using vocal commands:<br>
+                    <span class="cmd-tag" style="background: rgba(255, 152, 0, 0.1); border-color: rgba(255, 152, 0, 0.2); color: #e65100;">GO UP</span>,
+                    <span class="cmd-tag" style="background: rgba(255, 152, 0, 0.1); border-color: rgba(255, 152, 0, 0.2); color: #e65100;">GO DOWN</span>,
+                    <span class="cmd-tag" style="background: rgba(255, 152, 0, 0.1); border-color: rgba(255, 152, 0, 0.2); color: #e65100;">GO LEFT</span>,
+                    <span class="cmd-tag" style="background: rgba(255, 152, 0, 0.1); border-color: rgba(255, 152, 0, 0.2); color: #e65100;">GO RIGHT</span>,
+                    <span class="cmd-tag" style="background: rgba(76, 175, 80, 0.1); border-color: rgba(76, 175, 80, 0.2); color: #2e7d32;">JUMP OVER</span><br>
+                    <span style="font-size: 0.85rem; color: #2e7d32; display: inline-block; margin-top: 8px; font-weight: 600;">💡 Tip: Say "GO [direction]" to move, and "JUMP OVER" when next to a puddle to auto-jump over it!</span>
+                </p>
+
+                
+                <div class="info-box">
+                    <h3 style="color: #2e7d32;">// ADVENTURE INSTRUCTIONS</h3>
+                    <ul>
+                        <li>Help the bunny hop to the fresh, delicious carrot!</li>
+                        <li>Keep the maze quiet so the bunny can hear your voice clearly.</li>
+                        <li>iPad Compatible (swipe the screen or speak to play!).</li>
+                    </ul>
+                </div>
+
+                <div class="info-box version-notes" style="margin-top: -10px; width: 100%;">
+                    <h3 style="color: #ff9800;">// SYSTEM LOGS (v1.1.8)</h3>
+                    <ul style="font-size: 0.75rem; gap: 4px;">
+                        <li style="line-height: 1.3;">v1.1.8: Redesigned the rabbit character rendering to dynamically change facing direction (looks sideways when facing left/right, shows the back of the head/ears when facing up, and looks down when facing down).</li>
+                        <li style="line-height: 1.3;">v1.1.7: Added Microphone Pause/Resume toggle button to prevent false triggers when speaking to children, with custom paused visualizer waves.</li>
+                        <li style="line-height: 1.3;">v1.1.6: Implemented dynamic level commands mechanism (randomly picks 3 auxiliary commands per stage). Added four new interactive educational commands: 'water flower', 'scare bird', 'plant seed', and 'tickle bunny' with animations, canvas assets, and audio synths.</li>
+                        <li style="line-height: 1.3;">v1.1.5: Fixed coordinate reset bugs in jump and dig commands where coordinates were reverted post-movement. Dynamic engine version indicator displays in system status header.</li>
+                        <li style="line-height: 1.3;">v1.1.4: Implemented query-string cache busting for speech.js and game.js to force browsers to load code modifications instantly. Refined puddle generation checks.</li>
+                        <li style="line-height: 1.3;">v1.1.3: Enforced strict puddle generation constraints to prevent placing puddles in locations where jumping over them would be blocked by maze fence walls, preventing soft-locks.</li>
+                        <li style="line-height: 1.3;">v1.1.2: Set primary command to "jump over" in welcome screens, instruction tips, and speech configurations. Expanded homophones list for better detection accuracy. Fixed HUD JUMP OVER LED indicator flashing.</li>
+                        <li style="line-height: 1.3;">v1.1.1: Replaced directional jump commands with smart auto-directional "jump over" command. The rabbit now automatically identifies adjacent puddles and leaps over them safely.</li>
+                        <li style="line-height: 1.3;">v1.1.0: Constrained puddle placement to clear straight corridors (avoiding corners and dead ends). Fixed single-word "leap" detection in Chrome. Changed indicators panel to show "LEAP" instead of "JUMP".</li>
+                        <li style="line-height: 1.3;">v1.0.9: Added "LEAP [direction]" and "HOP [direction]" commands to separate jumps from "GO [direction]" in Chrome's engine.</li>
+                        <li style="line-height: 1.3;">v1.0.8: Split jump command into directional jumps ("jump over to the left/right/up/down" or "jump left/right/up/down") and renamed "open gate" to "open door".</li>
+                        <li style="line-height: 1.3;">v1.0.7: Added 10 interactive voice commands with full screen animations, sound synthesis, and maze features (puddles, gates, clovers).</li>
+                        <li style="line-height: 1.3;">v1.0.6: Converted theme to cartoon garden style (bunny/carrot graphics); locked grid permanently to 8x8.</li>
+                        <li style="line-height: 1.3;">v1.0.5: Added fuzzy child-voice phonetic parsing (matches r->w, vowel slips, slurred endings).</li>
+                        <li style="line-height: 1.3;">v1.0.4: Expanded command homophones list; added "GO [direction]" UI tips.</li>
+                        <li style="line-height: 1.3;">v1.0.3: Fixed canvas zero-dimension load freeze in drawEmptyGrid.</li>
+                    </ul>
+                </div>
+
+
+
+
+                <button id="btn-start" class="btn btn-primary btn-glow" style="background: #ff9800; color: #fff; box-shadow: 0 4px 14px rgba(255, 152, 0, 0.4);">
+                    <span class="btn-text">START ADVENTURE</span>
+                    <span class="btn-shine"></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- MAIN GAMEPLAY INTERFACE -->
+        <div id="game-screen" class="game-layout">
+            <!-- LEFT PANEL: STATS & CONTROLS -->
+            <aside class="sidebar-panel glass-panel">
+                <!-- MISSION LOGS -->
+                <div class="panel-section">
+                    <h3 class="section-title">SYSTEM STATUS</h3>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <span class="stat-label">LEVEL</span>
+                            <span class="stat-value text-cyan" id="stat-level">01</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-label">TIME</span>
+                            <span class="stat-value text-magenta" id="stat-time">00:00</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-label">MOVES</span>
+                            <span class="stat-value text-green" id="stat-moves">0</span>
+                        </div>
+                    </div>
+                    <div class="stats-grid" style="margin-top: 10px; grid-template-columns: repeat(2, 1fr);">
+                        <div class="stat-card">
+                            <span class="stat-label">TUNNEL DIGS</span>
+                            <span class="stat-value text-magenta" id="stat-tunnels">1</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-label">MUNCH BOOST</span>
+                            <span class="stat-value text-green" id="stat-boost">OFF</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VOICE INTERFACE CONTROLLER -->
+                <div class="panel-section voice-panel">
+                    <div class="section-header">
+                        <h3 class="section-title">VOICE INTEGRATION</h3>
+                        <span class="voice-indicator-text red" id="voice-status-text">OFFLINE</span>
+                    </div>
+
+                    <!-- Voice visualizer canvas -->
+                    <div class="visualizer-container">
+                        <canvas id="visualizer-canvas"></canvas>
+                        <div class="mic-icon-overlay" id="mic-icon">
+                            <svg viewBox="0 0 24 24" width="24" height="24">
+                                <path fill="currentColor" d="M12,2A3,3 0 0,1 15,5V11A3,3 0 0,1 12,14A3,3 0 0,1 9,11V5A3,3 0 0,1 12,2M19,11C19,14.53 16.39,17.44 13,17.93V21H11V17.93C7.61,17.44 5,14.53 5,11H7A5,5 0 0,0 12,16A5,5 0 0,0 17,11H19Z"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Mic pause toggle button -->
+                    <button class="btn btn-secondary" id="btn-toggle-mic" style="margin-top: 8px; width: 100%; height: 34px; padding: 0 10px; font-size: 0.8rem; font-weight: bold; background: #e53935; border-color: #d32f2f; color: #fff; box-shadow: 0 2px 8px rgba(229, 57, 53, 0.2);">
+                        <span>PAUSE LISTENING</span>
+                    </button>
+
+                    <div class="voice-cmd-display">
+                        <span class="lbl">LAST HEARD:</span>
+                        <span class="val" id="last-voice-cmd">...</span>
+                    </div>
+
+                    <!-- Visual validation of commands -->
+                    <div class="cmd-validators" style="grid-template-columns: repeat(2, 1fr); gap: 6px;">
+                        <div class="cmd-led" id="led-up"><span>GO UP</span></div>
+                        <div class="cmd-led" id="led-down"><span>GO DOWN</span></div>
+                        <div class="cmd-led" id="led-left"><span>GO LEFT</span></div>
+                        <div class="cmd-led" id="led-right"><span>GO RIGHT</span></div>
+                        <div class="cmd-led" id="led-jump"><span>JUMP OVER</span></div>
+                        <div class="cmd-led" id="led-open"><span>OPEN DOOR</span></div>
+                        <div class="cmd-led" id="led-dig"><span>DIG HOLE</span></div>
+                        <div class="cmd-led" id="led-eat"><span>EAT CLOVER</span></div>
+                        <div class="cmd-led" id="led-sniff"><span>SNIFF CARROT</span></div>
+                        <div class="cmd-led" id="led-wiggle"><span>WIGGLE EARS</span></div>
+                    </div>
+
+
+                </div>
+
+                <!-- AUXILIARY ACTIONS -->
+                <div class="panel-section settings-panel">
+                    <button class="btn btn-secondary" id="btn-reset-level">
+                        <span>RESET GRID</span>
+                    </button>
+                    <div class="toggle-group">
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="toggle-audio" checked>
+                            <span class="slider"></span>
+                            <span class="toggle-label">SYNTH_AUDIO</span>
+                        </label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="toggle-keyboard" checked>
+                            <span class="slider"></span>
+                            <span class="toggle-label">BACKUP_KEYS</span>
+                        </label>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- CENTER PANEL: MAZE CANVAS -->
+            <main class="main-viewport glass-panel">
+                <div class="canvas-wrapper">
+                    <canvas id="game-canvas"></canvas>
+                    
+                    <!-- View overlays (Win, Lose, Paused) -->
+                    <div class="overlay" id="victory-overlay">
+                        <div class="overlay-content">
+                            <h2 class="text-green glow-text-green">TRANSMISSION SECURED</h2>
+                            <p>Target terminal database hacked successfully.</p>
+                            <div class="overlay-stats">
+                                <div>LEVEL TIME: <span id="win-time" class="text-magenta">0.0s</span></div>
+                                <div>TOTAL MOVES: <span id="win-moves" class="text-cyan">0</span></div>
+                            </div>
+                            <button class="btn btn-primary btn-glow" id="btn-next-level">
+                                <span>INITIALIZE NEXT STAGE</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="overlay" id="generic-error-overlay">
+                        <div class="overlay-content">
+                            <h2 class="text-magenta glow-text-magenta">LINK BROKEN</h2>
+                            <p id="error-message">Microphone disconnected or permission denied.</p>
+                            <div class="overlay-actions" style="display: flex; gap: 12px; margin-top: 10px;">
+                                <button class="btn btn-secondary" id="btn-reconnect">
+                                    <span>RETRY CONNECTION</span>
+                                </button>
+                                <button class="btn btn-primary btn-glow" id="btn-bypass-error">
+                                    <span>PLAY OFFLINE</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MOBILE/IPAD TOUCH CONTROLS (collapsible/secondary fallback) -->
+                <div class="mobile-keyboard-notice">
+                    Voice commands active. Press directions or speak to guide your node.
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Script imports with cache busting -->
+    <script src="speech.js?v=1.1.8"></script>
+    <script src="game.js?v=1.1.8"></script>
+</body>
+</html>
